@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — VEINS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero {
+  padding: calc(var(--nav-h) + 80px) 40px 80px;
+  max-width: 900px;
+}
+
+.page-hero .eyebrow { margin-bottom: 20px; }
+
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 10vw, 120px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  color: var(--cream);
+  margin-bottom: 32px;
+}
+
+.page-hero h1 span { color: var(--bamboo-lt); }
+
+.page-hero p {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--cream-dim);
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+/* Full-width divider band */
+.band {
+  width: 100%;
+  padding: 0 40px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--bamboo), transparent);
+  margin: 0;
+}
+
+/* STORY SECTION */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  padding: 100px 40px;
+  align-items: start;
+}
+
+.story-sidebar {
+  position: sticky;
+  top: 120px;
+}
+
+.story-sidebar .big-letter {
+  font-family: var(--font-display);
+  font-size: 220px;
+  font-weight: 900;
+  color: rgba(74,103,65,0.08);
+  line-height: 1;
+  margin-bottom: -40px;
+  display: block;
+}
+
+.story-sidebar h2 {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  color: var(--cream);
+}
+
+.story-sidebar h2 span { color: var(--bamboo-lt); }
+
+.story-content { padding-top: 8px; }
+
+.story-content .chapter {
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 0.5px solid var(--charcoal);
+}
+
+.story-content .chapter:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.chapter-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--bamboo-lt);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chapter-num::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--bamboo);
+  opacity: 0.3;
+}
+
+.chapter h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+
+.chapter p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--cream-dim);
+  margin-bottom: 16px;
+}
+
+.chapter p:last-child { margin-bottom: 0; }
+
+/* VISION PANEL */
+.vision-panel {
+  padding: 80px 40px;
+  background: var(--bamboo);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.vision-panel h2 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--cream);
+}
+
+.vision-panel p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(244,240,232,0.8);
+  margin-bottom: 16px;
+}
+
+/* PILLARS */
+.pillars {
+  padding: 100px 40px;
+  background: var(--black-2);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+}
+
+.pillar {
+  padding: 48px 36px;
+  background: var(--black-3);
+  transition: background var(--transition), transform var(--transition);
+  border-top: 2px solid var(--bamboo);
+}
+
+.pillar:hover { background: var(--charcoal); transform: translateY(-4px); }
+
+.pillar-num {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 900;
+  color: rgba(74,103,65,0.15);
+  line-height: 1;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.pillar h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.pillar p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--stone);
+}
+
+/* QUOTE */
+.full-quote {
+  padding: 120px 40px;
+  text-align: center;
+}
+
+.full-quote blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 4vw, 42px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.4;
+  max-width: 780px;
+  margin: 0 auto 24px;
+}
+
+.full-quote cite {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--bamboo-lt);
+  font-style: normal;
+}
+
+@media (max-width: 900px) {
+  .story { grid-template-columns: 1fr; }
+  .story-sidebar { position: relative; top: auto; }
+  .story-sidebar .big-letter { font-size: 120px; }
+  .vision-panel { grid-template-columns: 1fr; }
+  .pillars-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="grain">
+
+<nav>
+  <a href="index.html" class="nav-logo">VEINS</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="purpose.html">Purpose</a></li>
+    <li><a href="men.html">Men</a></li>
+    <li><a href="women.html">Women</a></li>
+    <li><a href="fabric.html">Fabric</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart">Cart <span class="cart-count">0</span></a>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="page-hero">
+  <span class="section-eyebrow">Our Story</span>
+  <h1>Born from<br><span>purpose.</span></h1>
+  <p>Two obsessions — performance and planet. One brand unwilling to choose between them.</p>
+</section>
+
+<div class="band"></div>
+
+<section class="story">
+  <div class="story-sidebar reveal">
+    <span class="big-letter">V</span>
+    <h2>The VEINS<br><span>origin.</span></h2>
+  </div>
+  <div class="story-content">
+    <div class="chapter reveal">
+      <div class="chapter-num">Chapter 01</div>
+      <h3>The Question That Started Everything</h3>
+      <p>In 2022, founder Arjun Mehta stood in a running store staring at a wall of premium activewear. Every brand promised performance. None of them talked about what happened to the planet to make that promise possible.</p>
+      <p>The question wasn't "which is the best shirt?" It was: "Why can't the best shirt also be the most responsible one?"</p>
+      <p>VEINS was born from that refusal to settle. The belief that high performance and deep sustainability are not opposing forces — they are, in fact, the same energy.</p>
+    </div>
+    <div class="chapter reveal">
+      <div class="chapter-num">Chapter 02</div>
+      <h3>Finding the Fabric of the Future</h3>
+      <p>Two years of material research led us to bamboo. Not because it was trendy, but because the science was undeniable. A fabric that grows without pesticides, sequesters carbon as it grows, and produces a fibre softer and more breathable than anything synthetic.</p>
+      <p>We partnered with certified bamboo farms and textile mills that shared our obsession with transparency. Every step of our supply chain is mapped, verified, and visible.</p>
+    </div>
+    <div class="chapter reveal">
+      <div class="chapter-num">Chapter 03</div>
+      <h3>A Brand Built on Identity</h3>
+      <p>VEINS is the idea that what you put on your body is a statement about what you stand for. Your training gear is not just functional clothing — it's the armour of your values.</p>
+      <p>Our customers are athletes, yes. But they are also thinkers, parents, changemakers. People who understand that the strongest thing a person can do is care — about themselves, about others, about the planet they will leave behind.</p>
+    </div>
+  </div>
+</section>
+
+<section class="vision-panel">
+  <div class="reveal">
+    <h2>Our<br>vision<br>for you.</h2>
+  </div>
+  <div class="reveal reveal-delay-2">
+    <p>We envision a world where every athlete's choice ripples outward — where buying better means living better, and where performance brands lead the charge toward a cleaner industry.</p>
+    <p>VEINS is building that world, one bamboo thread at a time. We are not a sustainable brand that makes activewear. We are a performance brand that refuses to harm what it loves.</p>
+    <div style="margin-top:32px">
+      <a href="purpose.html" class="btn btn-dark">Read Our Purpose</a>
+    </div>
+  </div>
+</section>
+
+<section class="pillars">
+  <div class="reveal">
+    <span class="section-eyebrow">What Drives Us</span>
+    <h2 class="section-title" style="font-size:clamp(32px,5vw,52px)">Three pillars.<br>One brand.</h2>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar reveal">
+      <span class="pillar-num">01</span>
+      <h3>Performance</h3>
+      <p>Every design decision starts with one question: does this make you perform better? Fit, fabric, construction — uncompromised.</p>
+    </div>
+    <div class="pillar reveal reveal-delay-1">
+      <span class="pillar-num">02</span>
+      <h3>Sustainability</h3>
+      <p>We measure impact. Every product lists its water savings, carbon offset, and chemical footprint. Transparency is non-negotiable.</p>
+    </div>
+    <div class="pillar reveal reveal-delay-2">
+      <span class="pillar-num">03</span>
+      <h3>Identity</h3>
+      <p>You are not buying a shirt. You are choosing who you are. Our pieces are designed to feel like armour — your values, worn visibly.</p>
+    </div>
+  </div>
+</section>
+
+<section class="full-quote">
+  <div class="reveal">
+    <blockquote>"The earth doesn't need us to be perfect. It needs us to be intentional. That's what VEINS is — intentional, every single stitch."</blockquote>
+    <cite>— Arjun Mehta, Founder, VEINS</cite>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="logo">VEINS</span><p>Activewear forged from the earth. Made for those who move with intention.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="men.html">Men's Collection</a></li><li><a href="women.html">Women's Collection</a></li><li><a href="fabric.html">Our Fabric</a></li></ul></div>
+    <div class="footer-col"><h4>Brand</h4><ul><li><a href="about.html">About VEINS</a></li><li><a href="purpose.html">Our Purpose</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="cart.html">Cart</a></li><li><a href="checkout.html">Checkout</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 VEINS Activewear.</p><p>Strength. Sustainability. Conscious Living.</p></div>
+</footer>
+
+<script src="veins.js"></script>
+</body>
+</html>

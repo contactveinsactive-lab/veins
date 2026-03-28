@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women's Collection — VEINS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.collection-hero {
+  padding: calc(var(--nav-h) + 80px) 40px 64px;
+  border-bottom: 0.5px solid var(--charcoal);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.ch-title h1 {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 10vw, 100px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  color: var(--cream);
+}
+
+.ch-title h1 span { color: var(--bamboo-lt); }
+
+.ch-meta { max-width: 320px; }
+.ch-meta p { font-size: 14px; color: var(--cream-dim); line-height: 1.7; margin-bottom: 20px; }
+
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.filter-btn {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border: 0.5px solid var(--charcoal);
+  background: transparent;
+  color: var(--stone);
+  cursor: pointer;
+  border-radius: 1px;
+  transition: all var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--bamboo);
+  border-color: var(--bamboo);
+  color: var(--cream);
+}
+
+.collection-grid { padding: 48px 40px 100px; }
+
+.products-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.size-btn {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0.5px solid var(--charcoal);
+  color: var(--stone);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  border-radius: 1px;
+}
+.size-btn:hover, .size-btn.selected {
+  background: var(--bamboo);
+  border-color: var(--bamboo);
+  color: var(--cream);
+}
+
+.size-selector { display: flex; gap: 6px; margin-bottom: 12px; }
+
+.strip-promo {
+  background: var(--bamboo);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 0 40px 48px;
+}
+.sp-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  flex: 1;
+}
+.sp-stat { text-align: center; flex-shrink: 0; }
+.sp-stat .n { font-family: var(--font-display); font-size: 36px; font-weight: 900; color: var(--cream); display: block; line-height: 1; }
+.sp-stat .l { font-size: 11px; color: rgba(244,240,232,0.6); letter-spacing: 0.1em; text-transform: uppercase; }
+
+.grid-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+.grid-count { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--stone); }
+
+@media (max-width: 900px) {
+  .collection-hero { flex-direction: column; align-items: flex-start; }
+  .products-grid-6 { grid-template-columns: repeat(2, 1fr); }
+  .strip-promo { flex-direction: column; margin: 0 20px 32px; }
+}
+@media (max-width: 480px) {
+  .products-grid-6 { grid-template-columns: 1fr; }
+  .collection-grid { padding: 32px 20px 64px; }
+}
+</style>
+</head>
+<body class="grain">
+
+<nav>
+  <a href="index.html" class="nav-logo">VEINS</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="purpose.html">Purpose</a></li>
+    <li><a href="men.html">Men</a></li>
+    <li><a href="women.html" class="active">Women</a></li>
+    <li><a href="fabric.html">Fabric</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart">Cart <span class="cart-count">0</span></a>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="collection-hero">
+  <div class="ch-title reveal">
+    <span class="section-eyebrow">Women's Collection</span>
+    <h1>Flow with<br><span>purpose.</span></h1>
+  </div>
+  <div class="ch-meta reveal reveal-delay-2">
+    <p>Activewear that moves with you — through HIIT, yoga, runs, and everything in between. Designed for the woman who demands performance and principle from everything she wears.</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts(this,'all')">All</button>
+      <button class="filter-btn" onclick="filterProducts(this,'tee')">T-Shirts</button>
+      <button class="filter-btn" onclick="filterProducts(this,'leggings')">Leggings</button>
+    </div>
+  </div>
+</section>
+
+<div class="strip-promo reveal">
+  <span class="sp-text">Leggings that save more water than you'd believe possible.</span>
+  <div class="sp-stat"><span class="n">2,800L</span><span class="l">Saved / Leggings</span></div>
+  <div class="sp-stat"><span class="n">1,200L</span><span class="l">Saved / Tee</span></div>
+  <div class="sp-stat"><span class="n">0</span><span class="l">Pesticides</span></div>
+</div>
+
+<section class="collection-grid">
+  <div class="grid-header">
+    <span class="grid-count">7 Products</span>
+    <a href="fabric.html" class="btn btn-outline" style="padding:10px 20px;font-size:11px">Why Bamboo?</a>
+  </div>
+  <div class="products-grid-6">
+
+    <!-- 1 -->
+    <div class="product-card reveal" data-category="tee">
+      <div class="product-img">
+        <div class="product-badge">Best Seller</div>
+        <div class="product-img-placeholder"><span class="icon">👚</span><span>Women's Tee</span></div>
+        <div class="product-eco">🌿 Saves 1,200L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Flow Bamboo Tee</div>
+        <div class="product-sub">Relaxed performance · Sage White / Stone</div>
+        <div class="size-selector">
+          <button class="size-btn" onclick="selectSize(this)">XS</button>
+          <button class="size-btn" onclick="selectSize(this)">S</button>
+          <button class="size-btn" onclick="selectSize(this)">M</button>
+          <button class="size-btn" onclick="selectSize(this)">L</button>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">₹1,799</span>
+          <button class="btn-add" data-product='{"id":"w-001","name":"Flow Bamboo Tee","price":1799,"category":"Women"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-card reveal reveal-delay-1" data-category="tee">
+      <div class="product-img">
+        <div class="product-img-placeholder"><span class="icon">👚</span><span>Women's Tee</span></div>
+        <div class="product-eco">🌿 Saves 1,200L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Core Fitted Tee</div>
+        <div class="product-sub">Fitted · Forest Green / Black</div>
+        <div class="size-selector">
+          <button class="size-btn" onclick="selectSize(this)">XS</button>
+          <button class="size-btn" onclick="selectSize(this)">S</button>
+          <button class="size-btn" onclick="selectSize(this)">M</button>
+          <button class="size-btn" onclick="selectSize(this)">L</button>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">₹1,899</span>
+          <button class="btn-add" data-product='{"id":"w-002","name":"Core Fitted Tee","price":1899,"category":"Women"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-card reveal reveal-delay-2" data-category="leggings">
+      <div class="product-img">
+        <div class="product-badge">New</div>
+        <div class="product-img-placeholder"><span class="icon">🩱</span><span>Leggings</span></div>
+        <div class="product-eco">🌿 Saves 2,800L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Root Leggings</div>
+        <div class="product-sub">High-waist · Charcoal / Deep Green</div>
+        <div class="size-selector">
+          <button class="size-btn" onclick="selectSize(this)">XS</button>
+          <button class="size-btn" onclick="selectSize(this)">S</button>
+          <button class="size-btn" onclick="selectSize(this)">M</button>
+          <button class="size-btn" onclick="selectSize(this)">L</button>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">₹3,499</span>
+          <button class="btn-add" data-product='{"id":"w-003","name":"Root Leggings","price":3499,"category":"Women"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-card reveal" data-category="leggings">
+      <div class="product-img">
+        <div class="product-badge">Best Seller</div>
+        <div class="product-img-placeholder"><span class="icon">🩱</span><span>Leggings</span></div>
+        <div class="product-eco">🌿 Saves 2,800L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Vein Flow Leggings</div>
+        <div class="product-sub">Compression fit · Black / Bamboo Green</div>
+        <div class="size-selector">
+          <button class="size-btn" onclick="selectSize(this)">XS</button>
+          <button class="size-btn" onclick="selectSize(this)">S</button>
+          <button class="size-btn" onclick="selectSize(this)">M</button>
+          <button class="size-btn" onclick="selectSize(this)">L</button>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">₹3,699</span>
+          <button class="btn-add" data-product='{"id":"w-004","name":"Vein Flow Leggings","price":3699,"category":"Women"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-card reveal reveal-delay-1" data-category="leggings">
+      <div class="product-img">
+        <div class="product-img-placeholder"><span class="icon">🩱</span><span>Leggings</span></div>
+        <div class="product-eco">🌿 Saves 2,800L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Earth Tights — 7/8</div>
+        <div class="product-sub">Studio + outdoors · Stone / Moss</div>
+        <div class="size-selector">
+          <button class="size-btn" onclick="selectSize(this)">XS</button>
+          <button class="size-btn" onclick="selectSize(this)">S</button>
+          <button class="size-btn" onclick="selectSize(this)">M</button>
+          <button class="size-btn" onclick="selectSize(this)">L</button>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">₹3,299</span>
+          <button class="btn-add" data-product='{"id":"w-005","name":"Earth Tights 7/8","price":3299,"category":"Women"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-card reveal reveal-delay-2" data-category="tee">
+      <div class="product-img">
+        <div class="product-img-placeholder"><span class="icon">👚</span><span>Women's Tee</span></div>
+        <div class="product-eco">🌿 Saves 1,200L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Strength Crop Tee</div>
+        <div class="product-sub">Cropped · White / Sage / Black</div>
+        <div class="size-selector">
+          <button class="size-btn" onclick="selectSize(this)">XS</button>
+          <button class="size-btn" onclick="selectSize(this)">S</button>
+          <button class="size-btn" onclick="selectSize(this)">M</button>
+          <button class="size-btn" onclick="selectSize(this)">L</button>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">₹1,699</span>
+          <button class="btn-add" data-product='{"id":"w-006","name":"Strength Crop Tee","price":1699,"category":"Women"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="product-card reveal" data-category="leggings">
+      <div class="product-img">
+        <div class="product-badge">Limited</div>
+        <div class="product-img-placeholder"><span class="icon">🩱</span><span>Leggings</span></div>
+        <div class="product-eco">🌿 Saves 2,800L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Roots Elite Leggings</div>
+        <div class="product-sub">Full-length · Carbon Black</div>
+        <div class="size-selector">
+          <button class="size-btn" onclick="selectSize(this)">XS</button>
+          <button class="size-btn" onclick="selectSize(this)">S</button>
+          <button class="size-btn" onclick="selectSize(this)">M</button>
+          <button class="size-btn" onclick="selectSize(this)">L</button>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">₹4,199</span>
+          <button class="btn-add" data-product='{"id":"w-007","name":"Roots Elite Leggings","price":4199,"category":"Women"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="logo">VEINS</span><p>Activewear forged from the earth. Made for those who move with intention.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="men.html">Men's Collection</a></li><li><a href="women.html">Women's Collection</a></li><li><a href="fabric.html">Our Fabric</a></li></ul></div>
+    <div class="footer-col"><h4>Brand</h4><ul><li><a href="about.html">About VEINS</a></li><li><a href="purpose.html">Our Purpose</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="cart.html">Cart</a></li><li><a href="checkout.html">Checkout</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 VEINS Activewear.</p><p>Strength. Sustainability. Conscious Living.</p></div>
+</footer>
+
+<script src="veins.js"></script>
+<script>
+function selectSize(btn) {
+  const group = btn.closest('.size-selector');
+  group.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+function filterProducts(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card[data-category]').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

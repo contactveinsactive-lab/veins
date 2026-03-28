@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — VEINS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.checkout-page {
+  padding: calc(var(--nav-h) + 60px) 40px 100px;
+  min-height: 100vh;
+}
+
+.checkout-header {
+  margin-bottom: 48px;
+}
+
+.checkout-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 72px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  color: var(--cream);
+}
+
+.checkout-header h1 span { color: var(--bamboo-lt); }
+
+.progress-bar {
+  display: flex;
+  gap: 0;
+  margin-top: 28px;
+  max-width: 500px;
+}
+
+.progress-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.progress-step::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  right: -50%;
+  height: 1px;
+  background: var(--charcoal);
+}
+
+.progress-step:last-child::after { display: none; }
+
+.progress-step.done::after { background: var(--bamboo); }
+
+.p-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--stone);
+  background: var(--black);
+  position: relative;
+  z-index: 2;
+  transition: all var(--transition);
+}
+
+.progress-step.done .p-circle,
+.progress-step.active .p-circle {
+  background: var(--bamboo);
+  border-color: var(--bamboo);
+  color: var(--cream);
+}
+
+.p-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.progress-step.active .p-label { color: var(--bamboo-lt); }
+
+/* CHECKOUT LAYOUT */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* FORM */
+.checkout-form { flex: 1; }
+
+.form-section {
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 0.5px solid var(--charcoal);
+}
+
+.form-section:last-child { border-bottom: none; }
+
+.form-section-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--bamboo-lt);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-section-title::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--bamboo);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-grid.full { grid-template-columns: 1fr; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--black-2);
+  border: 0.5px solid var(--charcoal);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color var(--transition);
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--bamboo);
+  background: var(--black-3);
+}
+
+.field input::placeholder,
+.field textarea::placeholder { color: var(--stone); }
+
+.field select option { background: var(--black-2); }
+
+.field input.error { border-color: var(--red-accent); }
+
+.field .error-msg {
+  font-size: 11px;
+  color: var(--red-accent);
+  display: none;
+}
+
+.field input.error + .error-msg { display: block; }
+
+/* PAYMENT OPTIONS */
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--black-2);
+  border: 0.5px solid var(--charcoal);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.payment-option:hover { border-color: var(--bamboo); }
+.payment-option.selected { border-color: var(--bamboo); background: rgba(74,103,65,0.08); }
+
+.payment-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--charcoal);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.payment-option.selected .payment-radio {
+  border-color: var(--bamboo);
+}
+
+.payment-option.selected .payment-radio::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bamboo);
+  display: block;
+}
+
+.payment-option .po-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
+
+.payment-option .po-sub {
+  font-size: 12px;
+  color: var(--stone);
+  margin-top: 2px;
+}
+
+.payment-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: rgba(74,103,65,0.08);
+  border: 0.5px solid rgba(74,103,65,0.2);
+  font-size: 12px;
+  color: var(--stone);
+  line-height: 1.6;
+}
+
+/* ORDER SUMMARY SIDEBAR */
+.checkout-summary {
+  background: var(--black-2);
+  border: 0.5px solid rgba(244,240,232,0.08);
+  padding: 32px;
+  position: sticky;
+  top: 90px;
+}
+
+.cs-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bamboo-lt);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 0.5px solid var(--charcoal);
+}
+
+.cs-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid rgba(244,240,232,0.05);
+}
+
+.cs-item .name {
+  font-size: 13px;
+  color: var(--cream-dim);
+  flex: 1;
+}
+
+.cs-item .qty-badge {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--bamboo);
+  color: var(--cream);
+  padding: 2px 7px;
+  border-radius: 1px;
+  margin-left: 6px;
+}
+
+.cs-item .price {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.cs-rows { margin-top: 16px; }
+
+.cs-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--cream-dim);
+}
+
+.cs-row.total {
+  border-top: 0.5px solid var(--charcoal);
+  margin-top: 12px;
+  padding-top: 16px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.cs-eco {
+  margin: 20px 0;
+  padding: 14px;
+  background: rgba(74,103,65,0.1);
+  border-left: 2px solid var(--bamboo);
+}
+
+.cs-eco p {
+  font-size: 12px;
+  color: var(--bamboo-lt);
+  line-height: 1.6;
+}
+
+.place-order-btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 14px;
+  margin-top: 24px;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+}
+
+/* SUCCESS MODAL */
+.success-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,8,0.95);
+  backdrop-filter: blur(20px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.success-modal.visible { opacity: 1; pointer-events: all; }
+
+.success-content {
+  text-align: center;
+  padding: 64px 48px;
+  max-width: 520px;
+  background: var(--black-2);
+  border: 0.5px solid rgba(74,103,65,0.3);
+  transform: scale(0.95);
+  transition: transform 0.5s ease;
+}
+
+.success-modal.visible .success-content { transform: scale(1); }
+
+.success-icon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 24px;
+  animation: bounceIn 0.6s ease 0.3s backwards;
+}
+
+@keyframes bounceIn {
+  from { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.15); }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.success-content h2 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+
+.success-content p {
+  font-size: 15px;
+  color: var(--cream-dim);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.success-eco {
+  margin: 24px 0;
+  padding: 16px;
+  background: rgba(74,103,65,0.1);
+  border: 0.5px solid rgba(74,103,65,0.3);
+}
+
+.success-eco .water-saved {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--bamboo-lt);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.success-eco p { font-size: 12px; color: var(--stone); margin: 0; }
+
+@media (max-width: 900px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+  .checkout-summary { position: relative; top: auto; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .checkout-page { padding: calc(var(--nav-h) + 40px) 20px 64px; }
+}
+</style>
+</head>
+<body class="grain">
+
+<nav>
+  <a href="index.html" class="nav-logo">VEINS</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="purpose.html">Purpose</a></li>
+    <li><a href="men.html">Men</a></li>
+    <li><a href="women.html">Women</a></li>
+    <li><a href="fabric.html">Fabric</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart">Cart <span class="cart-count">0</span></a>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+</nav>
+
+<main class="checkout-page">
+  <div class="checkout-header reveal">
+    <span class="section-eyebrow">Secure Checkout</span>
+    <h1>Almost <span>there.</span></h1>
+    <div class="progress-bar">
+      <div class="progress-step done">
+        <div class="p-circle">✓</div>
+        <span class="p-label">Cart</span>
+      </div>
+      <div class="progress-step active">
+        <div class="p-circle">2</div>
+        <span class="p-label">Details</span>
+      </div>
+      <div class="progress-step">
+        <div class="p-circle">3</div>
+        <span class="p-label">Confirm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="checkout-layout">
+    <!-- FORM -->
+    <div class="checkout-form reveal">
+
+      <!-- Contact -->
+      <div class="form-section">
+        <div class="form-section-title">Contact Information</div>
+        <div class="form-grid">
+          <div class="field">
+            <label>First Name *</label>
+            <input type="text" id="fname" placeholder="Arjun">
+            <span class="error-msg">Required field</span>
+          </div>
+          <div class="field">
+            <label>Last Name *</label>
+            <input type="text" id="lname" placeholder="Mehta">
+            <span class="error-msg">Required field</span>
+          </div>
+          <div class="field">
+            <label>Email *</label>
+            <input type="email" id="email" placeholder="you@example.com">
+            <span class="error-msg">Valid email required</span>
+          </div>
+          <div class="field">
+            <label>Phone *</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210">
+            <span class="error-msg">Required field</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipping -->
+      <div class="form-section">
+        <div class="form-section-title">Shipping Address</div>
+        <div class="form-grid full">
+          <div class="field">
+            <label>Address Line 1 *</label>
+            <input type="text" id="addr1" placeholder="House / Flat No., Street Name">
+            <span class="error-msg">Required field</span>
+          </div>
+          <div class="field">
+            <label>Address Line 2</label>
+            <input type="text" id="addr2" placeholder="Apartment, floor, etc. (optional)">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>City *</label>
+            <input type="text" id="city" placeholder="Mumbai">
+            <span class="error-msg">Required field</span>
+          </div>
+          <div class="field">
+            <label>State *</label>
+            <select id="state">
+              <option value="">Select State</option>
+              <option>Maharashtra</option>
+              <option>Karnataka</option>
+              <option>Tamil Nadu</option>
+              <option>Delhi</option>
+              <option>Gujarat</option>
+              <option>Rajasthan</option>
+              <option>West Bengal</option>
+              <option>Punjab</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>PIN Code *</label>
+            <input type="text" id="pincode" placeholder="400001" maxlength="6">
+            <span class="error-msg">Valid 6-digit PIN</span>
+          </div>
+          <div class="field">
+            <label>Country</label>
+            <select id="country">
+              <option>India</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="form-section">
+        <div class="form-section-title">Payment Method</div>
+        <div class="payment-options">
+          <div class="payment-option selected" onclick="selectPayment(this)">
+            <div class="payment-radio"></div>
+            <div>
+              <div class="po-label">UPI / Net Banking</div>
+              <div class="po-sub">Instant. Secure. No card needed.</div>
+            </div>
+          </div>
+          <div class="payment-option" onclick="selectPayment(this)">
+            <div class="payment-radio"></div>
+            <div>
+              <div class="po-label">Credit / Debit Card</div>
+              <div class="po-sub">Visa, Mastercard, Rupay accepted.</div>
+            </div>
+          </div>
+          <div class="payment-option" onclick="selectPayment(this)">
+            <div class="payment-radio"></div>
+            <div>
+              <div class="po-label">Cash on Delivery</div>
+              <div class="po-sub">Pay when your order arrives.</div>
+            </div>
+          </div>
+        </div>
+        <div class="payment-note">
+          🔒 This is a demo checkout. No real payment will be processed. Your data is not stored or transmitted.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ORDER SUMMARY SIDEBAR -->
+    <div class="checkout-summary reveal reveal-delay-2" id="checkout-summary">
+      <div class="cs-title">Order Summary</div>
+      <div id="cs-items"><!-- rendered by JS --></div>
+      <div class="cs-rows" id="cs-rows"><!-- rendered by JS --></div>
+      <button class="btn btn-primary place-order-btn" onclick="placeOrder()">Place Order →</button>
+      <a href="cart.html" style="display:block;text-align:center;font-family:var(--font-display);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--stone);text-decoration:none;margin-top:14px;transition:color 0.3s" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color='var(--stone)'">← Edit Cart</a>
+    </div>
+  </div>
+</main>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="success-modal">
+  <div class="success-content">
+    <span class="success-icon">🌿</span>
+    <h2>Order<br>Placed!</h2>
+    <p>Thank you for choosing VEINS. Your order has been confirmed and will be dispatched within 2–3 business days.</p>
+    <div class="success-eco" id="success-eco-info"></div>
+    <p style="font-size:12px;color:var(--stone)">A confirmation will be sent to your email.</p>
+    <div style="margin-top:24px">
+      <a href="index.html" class="btn btn-primary" style="display:inline-flex">Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="logo">VEINS</span><p>Activewear forged from the earth. Made for those who move with intention.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="men.html">Men's Collection</a></li><li><a href="women.html">Women's Collection</a></li></ul></div>
+    <div class="footer-col"><h4>Brand</h4><ul><li><a href="about.html">About VEINS</a></li><li><a href="purpose.html">Our Purpose</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="cart.html">Cart</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 VEINS Activewear.</p><p>Strength. Sustainability. Conscious Living.</p></div>
+</footer>
+
+<script src="veins.js"></script>
+<script>
+function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
+
+function renderSummary() {
+  const items = VEINS.cart;
+  const total = VEINS.getTotal();
+  const shipping = total >= 3000 ? 0 : 199;
+  const grandTotal = total + shipping;
+  const water = items.reduce((sum, i) => sum + (i.name.toLowerCase().includes('legging') ? 2800 : 1200) * i.qty, 0);
+
+  document.getElementById('cs-items').innerHTML = items.length
+    ? items.map(i => `
+        <div class="cs-item">
+          <span class="name">${i.name}<span class="qty-badge">${i.qty}</span></span>
+          <span class="price">${fmt(i.price * i.qty)}</span>
+        </div>`).join('')
+    : '<p style="font-size:13px;color:var(--stone);padding:12px 0">Your cart is empty. <a href="men.html" style="color:var(--bamboo-lt)">Shop now</a></p>';
+
+  document.getElementById('cs-rows').innerHTML = `
+    <div class="cs-eco">
+      <p>Your order will save <strong style="color:var(--bamboo-lt)">${water.toLocaleString('en-IN')}L</strong> of water vs conventional production.</p>
+    </div>
+    <div class="cs-row"><span>Subtotal</span><span>${fmt(total)}</span></div>
+    <div class="cs-row"><span>Shipping</span><span>${shipping === 0 ? 'Free' : fmt(shipping)}</span></div>
+    <div class="cs-row total"><span>Total</span><span>${fmt(grandTotal)}</span></div>`;
+
+  document.getElementById('success-eco-info').innerHTML = `
+    <span class="water-saved">${water.toLocaleString('en-IN')}L</span>
+    <p>of water saved by your order. The planet thanks you.</p>`;
+}
+
+function selectPayment(el) {
+  document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function placeOrder() {
+  const fields = [
+    { id: 'fname', check: v => v.length > 1 },
+    { id: 'lname', check: v => v.length > 1 },
+    { id: 'email', check: v => /^\S+@\S+\.\S+$/.test(v) },
+    { id: 'phone', check: v => v.length > 9 },
+    { id: 'addr1', check: v => v.length > 4 },
+    { id: 'city',  check: v => v.length > 1 },
+    { id: 'pincode', check: v => /^\d{6}$/.test(v) },
+  ];
+
+  let valid = true;
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    const ok = f.check(el.value.trim());
+    el.classList.toggle('error', !ok);
+    if (!ok) valid = false;
+  });
+
+  const stateEl = document.getElementById('state');
+  if (!stateEl.value) { stateEl.style.borderColor = 'var(--red-accent)'; valid = false; }
+  else { stateEl.style.borderColor = ''; }
+
+  if (!valid) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    VEINS.showNotification('Please fill in all required fields.');
+    return;
+  }
+
+  if (VEINS.cart.length === 0) {
+    VEINS.showNotification('Your cart is empty!');
+    return;
+  }
+
+  const btn = document.querySelector('.place-order-btn');
+  btn.textContent = 'Processing...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    VEINS.cart = [];
+    VEINS.saveCart();
+    VEINS.updateCartBadge();
+    document.getElementById('success-modal').classList.add('visible');
+  }, 1800);
+}
+
+document.addEventListener('DOMContentLoaded', renderSummary);
+</script>
+</body>
+</html>

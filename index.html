@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEINS — Premium Eco-Activewear</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 40px 80px;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(74,103,65,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(74,103,65,0.08) 0%, transparent 40%);
+  z-index: 1;
+}
+
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-line {
+  position: absolute;
+  top: 0;
+  width: 0.5px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(74,103,65,0.2), transparent);
+  animation: lineReveal 2s ease forwards;
+  animation-delay: var(--d);
+}
+
+@keyframes lineReveal {
+  from { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  to   { opacity: 1; transform: scaleY(1); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--bamboo-lt);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.3s;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--bamboo-lt);
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 12vw, 160px);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 0.5s;
+}
+
+.hero-headline .green { color: var(--bamboo-lt); }
+
+.hero-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream-dim);
+  max-width: 540px;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 0.7s;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 0.9s;
+}
+
+.hero-eco {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--stone);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.05em;
+}
+
+.hero-eco::before {
+  content: '●';
+  color: var(--bamboo-lt);
+  font-size: 8px;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 1.2s;
+}
+
+.hero-scroll span {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--stone);
+  writing-mode: vertical-rl;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--bamboo), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%,100% { transform: scaleY(1); opacity: 0.5; }
+  50%      { transform: scaleY(0.6); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── IDENTITY SECTION ── */
+.identity {
+  padding: 120px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.identity-text .big-quote {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  margin-bottom: 32px;
+}
+
+.identity-text .big-quote .line2 { color: var(--bamboo-lt); }
+
+.identity-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--cream-dim);
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+.identity-visual {
+  position: relative;
+  height: 500px;
+}
+
+.identity-block {
+  position: absolute;
+  border-radius: 2px;
+}
+
+.ib-main {
+  width: 75%;
+  height: 85%;
+  top: 0; right: 0;
+  background: linear-gradient(135deg, var(--black-3) 0%, var(--charcoal) 100%);
+  border: 0.5px solid rgba(74,103,65,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ib-accent {
+  width: 45%;
+  height: 50%;
+  bottom: 0; left: 0;
+  background: var(--bamboo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ib-accent p {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+.ib-main-text {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+/* ── SUSTAINABILITY ── */
+.sustainability {
+  padding: 100px 40px;
+  background: var(--black-2);
+  text-align: center;
+}
+
+.sus-headline {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+
+.sus-sub {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--cream-dim);
+  margin-bottom: 64px;
+}
+
+.sus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 900px;
+  margin: 0 auto 64px;
+}
+
+.sus-stat {
+  background: var(--black-3);
+  padding: 48px 32px;
+  transition: background var(--transition);
+}
+
+.sus-stat:hover { background: var(--charcoal); }
+
+.sus-stat .num {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--bamboo-lt);
+  line-height: 1;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sus-stat .unit {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--stone);
+  display: block;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.sus-stat p {
+  font-size: 13px;
+  color: var(--stone);
+  line-height: 1.6;
+}
+
+.sus-cta p {
+  font-size: 14px;
+  color: var(--stone);
+  margin-top: 24px;
+}
+
+/* ── BAMBOO STRIP ── */
+.bamboo-strip {
+  padding: 100px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.bamboo-visual {
+  background: var(--black-3);
+  border: 0.5px solid rgba(74,103,65,0.2);
+  border-radius: 2px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.bamboo-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(74,103,65,0.2) 0%, transparent 60%);
+}
+
+.bamboo-icon-large {
+  font-size: 120px;
+  opacity: 0.15;
+}
+
+.bamboo-label {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--bamboo-lt);
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.benefit-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px;
+  background: var(--black-2);
+  border-left: 2px solid var(--bamboo);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.benefit-item:hover {
+  background: var(--black-3);
+  transform: translateX(4px);
+}
+
+.benefit-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.benefit-item h4 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.benefit-item p {
+  font-size: 13px;
+  color: var(--stone);
+  line-height: 1.6;
+}
+
+/* ── PRODUCTS ── */
+.products-section {
+  padding: 100px 40px;
+  background: var(--black-2);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* ── COMMUNITY ── */
+.community {
+  padding: 120px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.community::before {
+  content: 'VEINS';
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 300px;
+  font-weight: 900;
+  color: rgba(74,103,65,0.03);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  letter-spacing: 0.2em;
+  pointer-events: none;
+}
+
+.community .headline {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7vw, 84px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+
+.community .headline .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.65em;
+  color: var(--bamboo-lt);
+  display: block;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.community p {
+  font-size: 16px;
+  color: var(--cream-dim);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+.values-row {
+  display: flex;
+  gap: 2px;
+  max-width: 700px;
+  margin: 48px auto 0;
+}
+
+.value-chip {
+  flex: 1;
+  padding: 20px 12px;
+  background: var(--black-3);
+  border-top: 2px solid var(--bamboo);
+  text-align: center;
+  transition: background var(--transition);
+}
+
+.value-chip:hover { background: var(--charcoal); }
+
+.value-chip span {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.value-chip p {
+  font-size: 11px;
+  color: var(--stone);
+  margin: 0;
+  max-width: none;
+}
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  padding: 100px 40px;
+  background: var(--bamboo);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.3) 0%, transparent 60%);
+}
+
+.cta-banner .eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(244,240,232,0.7);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.cta-banner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  color: var(--cream);
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.cta-banner .btn {
+  background: var(--black);
+  color: var(--cream);
+  position: relative;
+}
+
+.cta-banner .btn:hover {
+  background: var(--black-2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .identity { grid-template-columns: 1fr; }
+  .identity-visual { height: 320px; }
+  .bamboo-strip { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .sus-grid { grid-template-columns: 1fr; }
+  .values-row { flex-wrap: wrap; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 0 20px 64px; }
+  .hero-headline { font-size: 60px; }
+  .products-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="grain">
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">VEINS</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="purpose.html">Purpose</a></li>
+    <li><a href="men.html">Men</a></li>
+    <li><a href="women.html">Women</a></li>
+    <li><a href="fabric.html">Fabric</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart">Cart <span class="cart-count">0</span></a>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <div class="hero-line" style="left:15%;--d:0.2s"></div>
+    <div class="hero-line" style="left:32%;--d:0.5s"></div>
+    <div class="hero-line" style="left:58%;--d:0.8s"></div>
+    <div class="hero-line" style="left:75%;--d:0.4s"></div>
+    <div class="hero-line" style="left:90%;--d:0.6s"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Premium Eco-Activewear — Est. 2024</p>
+    <h1 class="hero-headline">
+      Wear your<br>
+      <span class="green">strength.</span>
+    </h1>
+    <p class="hero-sub">Activewear forged from the earth. Built for those who believe performance and purpose are not a compromise — they are the same thing.</p>
+    <div class="hero-cta">
+      <a href="men.html" class="btn btn-primary">Shop Men</a>
+      <a href="women.html" class="btn btn-outline">Shop Women</a>
+      <span class="hero-eco">100% Bamboo Fabric</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- IDENTITY -->
+<section class="identity">
+  <div class="identity-text reveal">
+    <span class="section-eyebrow">Who You Are</span>
+    <div class="big-quote">
+      You are<br>what you<br><span class="line2">choose to<br>wear.</span>
+    </div>
+    <p>VEINS is not just clothing. It's a declaration. Every fibre carries a choice — the choice to move intentionally, to live consciously, and to demand more from what touches your skin.</p>
+    <p>Our athletes don't compromise. They train harder, live cleaner, and wear the proof of that conviction every single day.</p>
+    <div class="divider"></div>
+    <a href="about.html" class="btn btn-outline">Our Story</a>
+  </div>
+  <div class="identity-visual reveal reveal-delay-2">
+    <div class="identity-block ib-main">
+      <span class="ib-main-text">Strength &amp; Sustainability</span>
+    </div>
+    <div class="identity-block ib-accent">
+      <p>"The most powerful thing you can wear is your values."</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="sustainability">
+  <div class="reveal">
+    <span class="section-eyebrow">Environmental Impact</span>
+    <h2 class="sus-headline">Every purchase<br>is a vote for<br><span style="color:var(--bamboo-lt)">the planet.</span></h2>
+    <p class="sus-sub">We track what our fabric saves — so you can feel the impact with every wear.</p>
+  </div>
+  <div class="sus-grid reveal reveal-delay-2">
+    <div class="sus-stat">
+      <span class="num">1,200</span>
+      <span class="unit">Litres Saved</span>
+      <p>Per t-shirt, compared to conventional cotton production.</p>
+    </div>
+    <div class="sus-stat">
+      <span class="num">2,800</span>
+      <span class="unit">Litres Saved</span>
+      <p>Per pair of leggings. Water that stays in rivers, not factories.</p>
+    </div>
+    <div class="sus-stat">
+      <span class="num">0</span>
+      <span class="unit">Pesticides</span>
+      <p>Bamboo grows without chemicals. Our process follows the same principle.</p>
+    </div>
+  </div>
+  <div class="sus-cta reveal reveal-delay-3">
+    <a href="purpose.html" class="btn btn-primary">See Our Purpose</a>
+    <p>Each product page shows its exact environmental footprint.</p>
+  </div>
+</section>
+
+<!-- BAMBOO -->
+<section class="bamboo-strip">
+  <div class="bamboo-visual reveal">
+    <div class="bamboo-icon-large">🎋</div>
+    <span class="bamboo-label">Bamboo Fabric Technology</span>
+  </div>
+  <div class="reveal reveal-delay-2">
+    <span class="section-eyebrow">The Material</span>
+    <h2 class="section-title" style="font-size:clamp(36px,5vw,56px);margin-bottom:16px">Built from<br>the earth.</h2>
+    <p class="section-serif" style="font-size:17px;color:var(--cream-dim);margin-bottom:32px">Bamboo is one of nature's fastest-growing materials. We turn that into one of the world's most intelligent fabrics.</p>
+    <div class="benefits-list">
+      <div class="benefit-item">
+        <span class="benefit-icon">🌿</span>
+        <div>
+          <h4>Ultra-Breathable</h4>
+          <p>Micro-gaps in bamboo fibre create natural airflow, keeping you cool during your most intense sessions.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-icon">💧</span>
+        <div>
+          <h4>Moisture-Wicking</h4>
+          <p>Pulls sweat away from skin 3× faster than conventional cotton. Stay dry. Stay focused.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-icon">🌍</span>
+        <div>
+          <h4>Sustainably Grown</h4>
+          <p>No pesticides. Minimal water. Bamboo regenerates itself — leaving the land healthier than it found it.</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:32px">
+      <a href="fabric.html" class="btn btn-outline">Explore the Fabric</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products-section">
+  <div class="section-header reveal">
+    <div>
+      <span class="section-eyebrow">Featured Collection</span>
+      <h2 class="section-title" style="font-size:clamp(32px,5vw,52px)">Move with<br>intention.</h2>
+    </div>
+    <div style="display:flex;gap:12px">
+      <a href="men.html" class="btn btn-outline" style="padding:12px 24px;font-size:12px">Men's</a>
+      <a href="women.html" class="btn btn-outline" style="padding:12px 24px;font-size:12px">Women's</a>
+    </div>
+  </div>
+  <div class="products-grid">
+    <!-- Product 1 -->
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-badge">New</div>
+        <div class="product-img-placeholder">
+          <span class="icon">👕</span>
+          <span>Men's Tee</span>
+        </div>
+        <div class="product-eco">🌿 Saves 1,200L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Core Bamboo Tee</div>
+        <div class="product-sub">Men · Forest Green</div>
+        <div class="product-footer">
+          <span class="product-price">₹1,899</span>
+          <button class="btn-add" data-product='{"id":"m-001","name":"Core Bamboo Tee","price":1899,"category":"Men"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 2 -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <span class="icon">👕</span>
+          <span>Men's Tee</span>
+        </div>
+        <div class="product-eco">🌿 Saves 1,200L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Vein Flow Tee</div>
+        <div class="product-sub">Men · Obsidian Black</div>
+        <div class="product-footer">
+          <span class="product-price">₹2,099</span>
+          <button class="btn-add" data-product='{"id":"m-002","name":"Vein Flow Tee","price":2099,"category":"Men"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 3 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-img">
+        <div class="product-badge">Best Seller</div>
+        <div class="product-img-placeholder">
+          <span class="icon">👚</span>
+          <span>Women's Tee</span>
+        </div>
+        <div class="product-eco">🌿 Saves 1,200L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Flow Bamboo Tee</div>
+        <div class="product-sub">Women · Sage White</div>
+        <div class="product-footer">
+          <span class="product-price">₹1,799</span>
+          <button class="btn-add" data-product='{"id":"w-001","name":"Flow Bamboo Tee","price":1799,"category":"Women"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <!-- Product 4 -->
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <span class="icon">🩱</span>
+          <span>Leggings</span>
+        </div>
+        <div class="product-eco">🌿 Saves 2,800L</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Root Leggings</div>
+        <div class="product-sub">Women · Charcoal</div>
+        <div class="product-footer">
+          <span class="product-price">₹3,499</span>
+          <button class="btn-add" data-product='{"id":"w-003","name":"Root Leggings","price":3499,"category":"Women"}'>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community">
+  <div class="reveal">
+    <h2 class="headline">
+      <span class="italic">for the conscious</span>
+      Athlete.
+    </h2>
+    <p>VEINS is worn by those who understand that strength isn't just physical. It's the choice to move with meaning, consume with care, and leave the world a little greener than they found it.</p>
+    <a href="purpose.html" class="btn btn-primary">Join the Movement</a>
+    <div class="values-row">
+      <div class="value-chip"><span>Strength</span><p>Push further</p></div>
+      <div class="value-chip"><span>Sustainability</span><p>Tread lightly</p></div>
+      <div class="value-chip"><span>Intention</span><p>Move with purpose</p></div>
+      <div class="value-chip"><span>Community</span><p>Rise together</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="reveal">
+    <span class="eyebrow">The Collection Awaits</span>
+    <h2>Your strongest<br>version starts here.</h2>
+    <a href="men.html" class="btn">Shop the Collection</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">VEINS</span>
+      <p>Activewear forged from the earth. Made for those who move with intention. Every thread carries a commitment to performance and planet.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="men.html">Men's Collection</a></li>
+        <li><a href="women.html">Women's Collection</a></li>
+        <li><a href="fabric.html">Our Fabric</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Brand</h4>
+      <ul>
+        <li><a href="about.html">About VEINS</a></li>
+        <li><a href="purpose.html">Our Purpose</a></li>
+        <li><a href="fabric.html">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 VEINS Activewear. All rights reserved.</p>
+    <p>Strength. Sustainability. Conscious Living.</p>
+  </div>
+</footer>
+
+<script src="veins.js"></script>
+</body>
+</html>

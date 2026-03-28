@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — VEINS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.cart-page {
+  padding: calc(var(--nav-h) + 60px) 40px 100px;
+  min-height: 100vh;
+}
+
+.cart-header {
+  margin-bottom: 48px;
+  border-bottom: 0.5px solid var(--charcoal);
+  padding-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.cart-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  color: var(--cream);
+}
+
+.cart-header h1 span { color: var(--bamboo-lt); }
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* CART ITEMS */
+.cart-items { flex: 1; }
+
+.cart-empty {
+  text-align: center;
+  padding: 80px 40px;
+}
+
+.cart-empty .big-icon { font-size: 80px; opacity: 0.15; display: block; margin-bottom: 24px; }
+
+.cart-empty h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.cart-empty p { font-size: 14px; color: var(--stone); margin-bottom: 32px; }
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 0.5px solid var(--charcoal);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cart-item-img {
+  width: 80px;
+  height: 80px;
+  background: var(--black-3);
+  border: 0.5px solid var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.cart-item-info h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.cart-item-info .category {
+  font-size: 12px;
+  color: var(--bamboo-lt);
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.cart-item-info .eco-tag {
+  font-size: 11px;
+  color: var(--stone);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-item-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.item-price {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--cream);
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 0.5px solid var(--charcoal);
+}
+
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:hover { background: var(--charcoal); }
+
+.qty-num {
+  width: 40px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cream);
+  border-left: 0.5px solid var(--charcoal);
+  border-right: 0.5px solid var(--charcoal);
+  padding: 8px 0;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--stone);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color var(--transition);
+  padding: 0;
+}
+
+.remove-btn:hover { color: var(--red-accent); }
+
+/* ORDER SUMMARY */
+.order-summary {
+  background: var(--black-2);
+  border: 0.5px solid rgba(244,240,232,0.08);
+  padding: 32px;
+  position: sticky;
+  top: 90px;
+}
+
+.summary-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bamboo-lt);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 0.5px solid var(--charcoal);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--cream-dim);
+}
+
+.summary-row.total {
+  border-top: 0.5px solid var(--charcoal);
+  margin-top: 16px;
+  padding-top: 20px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+
+.summary-row .value { font-weight: 500; color: var(--cream); }
+
+.eco-summary {
+  margin: 20px 0;
+  padding: 16px;
+  background: rgba(74,103,65,0.1);
+  border: 0.5px solid rgba(74,103,65,0.3);
+}
+
+.eco-summary p {
+  font-size: 12px;
+  color: var(--bamboo-lt);
+  line-height: 1.6;
+}
+
+.eco-summary .eco-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--bamboo-lt);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 18px;
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+}
+
+.continue-btn {
+  display: block;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-decoration: none;
+  margin-top: 16px;
+  transition: color var(--transition);
+}
+.continue-btn:hover { color: var(--cream); }
+
+/* PROMO */
+.promo-row {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.promo-input {
+  flex: 1;
+  background: var(--black-3);
+  border: 0.5px solid var(--charcoal);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.promo-input::placeholder { color: var(--stone); }
+.promo-input:focus { border-color: var(--bamboo); }
+
+.promo-apply {
+  background: var(--bamboo);
+  color: var(--cream);
+  border: none;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.promo-apply:hover { background: var(--bamboo-mid); }
+
+@media (max-width: 900px) {
+  .cart-layout { grid-template-columns: 1fr; }
+  .order-summary { position: relative; top: auto; }
+  .cart-item { grid-template-columns: 64px 1fr; }
+  .cart-item-controls { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
+}
+
+@media (max-width: 480px) {
+  .cart-page { padding: calc(var(--nav-h) + 40px) 20px 64px; }
+  .cart-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+</style>
+</head>
+<body class="grain">
+
+<nav>
+  <a href="index.html" class="nav-logo">VEINS</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="purpose.html">Purpose</a></li>
+    <li><a href="men.html">Men</a></li>
+    <li><a href="women.html">Women</a></li>
+    <li><a href="fabric.html">Fabric</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart active">Cart <span class="cart-count">0</span></a>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+</nav>
+
+<main class="cart-page">
+  <div class="cart-header reveal">
+    <div>
+      <span class="section-eyebrow">Your Selection</span>
+      <h1>Your <span>cart.</span></h1>
+    </div>
+    <span id="item-count" style="font-family:var(--font-display);font-size:13px;letter-spacing:0.15em;text-transform:uppercase;color:var(--stone)"></span>
+  </div>
+
+  <div class="cart-layout" id="cart-layout">
+    <!-- Rendered by JS -->
+  </div>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="logo">VEINS</span><p>Activewear forged from the earth. Made for those who move with intention.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="men.html">Men's Collection</a></li><li><a href="women.html">Women's Collection</a></li><li><a href="fabric.html">Our Fabric</a></li></ul></div>
+    <div class="footer-col"><h4>Brand</h4><ul><li><a href="about.html">About VEINS</a></li><li><a href="purpose.html">Our Purpose</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="cart.html">Cart</a></li><li><a href="checkout.html">Checkout</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 VEINS Activewear.</p><p>Strength. Sustainability. Conscious Living.</p></div>
+</footer>
+
+<script src="veins.js"></script>
+<script>
+function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
+
+function waterSaved(items) {
+  return items.reduce((sum, item) => {
+    const l = item.category === 'Women' && item.name.toLowerCase().includes('legging') ? 2800 : 1200;
+    return sum + l * item.qty;
+  }, 0);
+}
+
+function renderCart() {
+  const layout = document.getElementById('cart-layout');
+  const count = document.getElementById('item-count');
+  const items = VEINS.cart;
+  const total = VEINS.getTotal();
+  const totalCount = VEINS.getCount();
+  const shipping = total >= 3000 ? 0 : 199;
+  const water = waterSaved(items);
+
+  count.textContent = `${totalCount} item${totalCount !== 1 ? 's' : ''}`;
+
+  if (items.length === 0) {
+    layout.innerHTML = `
+      <div class="cart-empty" style="grid-column:1/-1;text-align:center">
+        <span class="big-icon">🛍️</span>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything yet. Start with our collections.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <a href="men.html" class="btn btn-primary">Shop Men</a>
+          <a href="women.html" class="btn btn-outline">Shop Women</a>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const itemsHtml = items.map(item => `
+    <div class="cart-item" id="item-${item.id}">
+      <div class="cart-item-img">${item.category === 'Women' && item.name.toLowerCase().includes('legging') ? '🩱' : '👕'}</div>
+      <div class="cart-item-info">
+        <h3>${item.name}</h3>
+        <div class="category">${item.category}</div>
+        <div class="eco-tag">🌿 Saves ${item.name.toLowerCase().includes('legging') ? '2,800L' : '1,200L'} of water</div>
+      </div>
+      <div class="cart-item-controls">
+        <span class="item-price">${fmt(item.price * item.qty)}</span>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty('${item.id}', ${item.qty - 1})">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}', ${item.qty + 1})">+</button>
+        </div>
+        <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+      </div>
+    </div>
+  `).join('');
+
+  layout.innerHTML = `
+    <div class="cart-items">${itemsHtml}</div>
+    <div class="order-summary">
+      <div class="summary-title">Order Summary</div>
+      <div class="summary-row"><span>Subtotal (${totalCount} items)</span><span class="value">${fmt(total)}</span></div>
+      <div class="summary-row"><span>Shipping</span><span class="value">${shipping === 0 ? 'Free' : fmt(shipping)}</span></div>
+      ${shipping > 0 ? `<div style="font-size:11px;color:var(--bamboo-lt);margin:-6px 0 8px;letter-spacing:0.05em">Add ${fmt(3000-total)} more for free shipping</div>` : ''}
+      <div class="summary-row"><span>Taxes (included)</span><span class="value">—</span></div>
+      <div class="eco-summary">
+        <span class="eco-num">${water.toLocaleString('en-IN')}L</span>
+        <p>of water saved by your order vs conventional production.</p>
+      </div>
+      <div class="promo-row">
+        <input type="text" class="promo-input" placeholder="Promo code" id="promo-input">
+        <button class="promo-apply" onclick="applyPromo()">Apply</button>
+      </div>
+      <div class="summary-row total"><span>Total</span><span>${fmt(total + shipping)}</span></div>
+      <a href="checkout.html" class="btn btn-primary checkout-btn">Proceed to Checkout →</a>
+      <div style="display:flex;gap:8px;margin-top:16px;justify-content:center">
+        <a href="men.html" class="continue-btn">← Continue Shopping</a>
+      </div>
+    </div>`;
+}
+
+function changeQty(id, qty) {
+  VEINS.updateQty(id, qty);
+  renderCart();
+}
+
+function removeItem(id) {
+  const el = document.getElementById('item-' + id);
+  if (el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(-20px)';
+    el.style.transition = 'all 0.3s ease';
+    setTimeout(() => { VEINS.removeItem(id); renderCart(); }, 300);
+  }
+}
+
+function applyPromo() {
+  const code = document.getElementById('promo-input')?.value?.trim().toUpperCase();
+  if (code === 'VEINS10') {
+    VEINS.showNotification('Code applied: 10% off!');
+  } else {
+    VEINS.showNotification('Invalid code.');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+</body>
+</html>
